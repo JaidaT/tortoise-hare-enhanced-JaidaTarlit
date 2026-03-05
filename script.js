@@ -16,6 +16,8 @@ let stepCount = 0;
 startBtn.addEventListener("click", startRace);
 
 function startRace() {
+  tortoisePosition = 0;
+  harePosition = 0;
 
   messageEl.textContent = "BANG! Aaaand they're off!";
 
