@@ -11,6 +11,8 @@ let harePosition = 1;
 let raceIntervalId = null;
 let stepCount = 0;
 
+let tortoiseScore = 0;
+let hareScore = 0;
 
 // start the race w/ a button click
 startBtn.addEventListener("click", startRace);
@@ -122,13 +124,19 @@ function renderTrack() {
 function showResult() {
   if (tortoisePosition >= TRACK_LENGTH && harePosition >= TRACK_LENGTH) {
     messageEl.textContent = "It's a TIE!";
+    tortoiseScore += 1;
+    hareScore += 1;
   } else if (tortoisePosition >= TRACK_LENGTH) {
     messageEl.textContent = "The TORTOISE WINS!";
+    tortoiseScore += 1;
   } else if (harePosition >= TRACK_LENGTH) {
     messageEl.textContent = "The HARE WINS!";
+    hareScore += 1;
   } else {
     messageEl.textContent = "The race has stopped...";
   }
+
+  console.log(`Hare: ${hareScore} — Tortoise: ${tortoiseScore}`);
 }
 
 // initial redner of empty track
