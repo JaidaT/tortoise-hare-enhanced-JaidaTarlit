@@ -5,6 +5,7 @@ const TRACK_LENGTH = 70; //sometimes constant variables are in CAPS
 const startBtn = document.getElementById("startBtn");
 const messageEl = document.getElementById("message");
 const trackEl = document.getElementById("track");
+const scores = document.getElementById("scores")
 
 let tortoisePosition = 1;
 let harePosition = 1;
@@ -121,6 +122,10 @@ function renderTrack() {
   }
 }
 
+function updateScoreboard() {
+  scores.textContent = `Hare: ${hareScore} — Tortoise: ${tortoiseScore}`
+}
+
 function showResult() {
   if (tortoisePosition >= TRACK_LENGTH && harePosition >= TRACK_LENGTH) {
     messageEl.textContent = "It's a TIE!";
@@ -137,6 +142,8 @@ function showResult() {
   }
 
   console.log(`Hare: ${hareScore} — Tortoise: ${tortoiseScore}`);
+
+  updateScoreboard();
 }
 
 // initial redner of empty track
