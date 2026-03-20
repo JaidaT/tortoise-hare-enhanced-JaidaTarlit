@@ -5,17 +5,22 @@ const TRACK_LENGTH = 70; //sometimes constant variables are in CAPS
 const startBtn = document.getElementById("startBtn");
 const messageEl = document.getElementById("message");
 const trackEl = document.getElementById("track");
+const scores = document.getElementById("scores")
 
 let tortoisePosition = 1;
 let harePosition = 1;
 let raceIntervalId = null;
 let stepCount = 0;
 
+let tortoiseScore = 0;
+let hareScore = 0;
 
 // start the race w/ a button click
 startBtn.addEventListener("click", startRace);
 
 function startRace() {
+  tortoisePosition = 0;
+  harePosition = 0;
 
   messageEl.textContent = "BANG! Aaaand they're off!";
 
@@ -117,16 +122,28 @@ function renderTrack() {
   }
 }
 
+function updateScoreboard() {
+  scores.textContent = `Hare: ${hareScore} — Tortoise: ${tortoiseScore}`
+}
+
 function showResult() {
   if (tortoisePosition >= TRACK_LENGTH && harePosition >= TRACK_LENGTH) {
     messageEl.textContent = "It's a TIE!";
+    tortoiseScore += 1;
+    hareScore += 1;
   } else if (tortoisePosition >= TRACK_LENGTH) {
     messageEl.textContent = "The TORTOISE WINS!";
+    tortoiseScore += 1;
   } else if (harePosition >= TRACK_LENGTH) {
     messageEl.textContent = "The HARE WINS!";
+    hareScore += 1;
   } else {
     messageEl.textContent = "The race has stopped...";
   }
+
+  console.log(`Hare: ${hareScore} — Tortoise: ${tortoiseScore}`);
+
+  updateScoreboard();
 }
 
 // initial redner of empty track
